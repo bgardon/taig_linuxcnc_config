@@ -1,0 +1,36 @@
+component flag_clr_dedup "A module to match a single set of a flag to N clears of the flag.";
+
+param rw signed clears_per_set = 1 "The number of times the flag must be cleared per time it is set";
+
+pin io bit setter "Set by external input";
+pin io bit clearer "Cleared N times by external input";
+
+pin out signed clear_count;
+pin out bit flag_set;
+
+function _ nofp;
+license "GPL";
+;;
+
+FUNCTION(_) {
+        if (!setter) {
+                clear_count = 0;
+                flag_set = 0;
+                clearer = 0;
+                return;
+        }
+
+        if (flag_set && !clearer) {
+                clear_count++;
+
+                if (clear_count == clears_per_set) {
+                        clear_count = 0;
+                        flag_set = 0;
+                        setter = 0;
+                        return;
+                }
+        }
+
+        flag_set = 1;
+        clearer = 1;
+}

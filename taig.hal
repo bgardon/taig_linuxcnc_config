@@ -28,6 +28,10 @@ addf hm2_7i96s.0.write         servo-thread
 setp hm2_7i96s.0.dpll.01.timer-us -50
 setp hm2_7i96s.0.stepgen.timer-number 1
 
+loadrt flag_clr_dedup names=flag_clr_dedup.spindle-index
+addf flag_clr_dedup.spindle-index   servo-thread
+setp flag_clr_dedup.spindle-index.clears-per-set 2
+
 # external output signals
 
 # --- Z-ENABLE ---
@@ -183,7 +187,11 @@ setp    hm2_7i96s.0.encoder.00.scale  [SPINDLE_0]ENCODER_SCALE
 net spindle-revs             <=   hm2_7i96s.0.encoder.00.position
 net spindle-vel-fb-rps       <=   hm2_7i96s.0.encoder.00.velocity
 net spindle-vel-fb-rpm       <=   hm2_7i96s.0.encoder.00.velocity-rpm
-net spindle-index-enable     <=>  hm2_7i96s.0.encoder.00.index-enable
+#net spindle-index-enable     <=>  hm2_7i96s.0.encoder.00.index-enable
+
+net spindle-index-enable <=> flag_clr_dedup.spindle-index.setter
+net spindle-index-enable-clear <=> flag_clr_dedup.spindle-index.clearer
+net spindle-index-enable-clear <=>  hm2_7i96s.0.encoder.00.index-enable
 
 # ---setup spindle control signals---
 
