@@ -14,6 +14,7 @@ loadrt pid names=pid.x,pid.z,pid.s
 loadrt abs names=abs.spindle
 loadrt lowpass names=lowpass.spindle
 loadrt scale names=scale.spindle
+loadrt not names=not.x-enable,not.z-enable
 
 addf hm2_7i96s.0.read          servo-thread
 addf motion-command-handler   servo-thread
@@ -22,6 +23,8 @@ addf pid.x.do-pid-calcs       servo-thread
 addf pid.z.do-pid-calcs       servo-thread
 addf pid.s.do-pid-calcs       servo-thread
 addf scale.spindle            servo-thread
+addf not.z-enable	      servo-thread
+addf not.x-enable	      servo-thread
 addf abs.spindle              servo-thread
 addf lowpass.spindle          servo-thread
 addf hm2_7i96s.0.write         servo-thread
@@ -35,14 +38,15 @@ setp flag_clr_dedup.spindle-index.clears-per-set 2
 # external output signals
 
 # --- Z-ENABLE ---
-setp hm2_7i96s.0.gpio.034.is_output true
-net z-enable  =>     hm2_7i96s.0.gpio.034.out
-setp hm2_7i96s.0.gpio.034.invert_output true
+net z-enable  => not.z-enable.in
+net z-disable <= not.z-enable.out
+net z-disable => hm2_7i96s.0.ssr.00.out-00
 
 # --- X-ENABLE ---
-setp hm2_7i96s.0.gpio.035.is_output true
-net x-enable  =>     hm2_7i96s.0.gpio.035.out
-setp hm2_7i96s.0.gpio.035.invert_output true
+net x-enable  => not.x-enable.in
+net x-disable <= not.x-enable.out
+net x-disable => hm2_7i96s.0.ssr.00.out-01
+
 
 
 # external input signals
