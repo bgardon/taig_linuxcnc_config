@@ -49,8 +49,8 @@ net x-disable => hm2_7i96s.0.ssr.00.out-01
 
 # external input signals
 
-# --- ALL-LIMIT ---
-net all-limit     <=  hm2_7i96s.0.inm.00.input-05-not
+# --- ALL-HOME ---
+net all-home     <=  hm2_7i96s.0.inm.00.input-05-not
 
 
 #*******************
@@ -102,9 +102,9 @@ net x-enable     => hm2_7i96s.0.stepgen.01.enable
 
 # ---setup home / limit switch signals---
 
-net x-home-sw     =>  joint.0.home-sw-in
-net all-limit     =>  joint.0.neg-lim-sw-in
-net all-limit     =>  joint.0.pos-lim-sw-in
+net all-home     =>  joint.0.home-sw-in
+#net all-limit     =>  joint.0.neg-lim-sw-in
+#net all-limit     =>  joint.0.pos-lim-sw-in
 
 #*******************
 #  AXIS Z JOINT 1
@@ -155,9 +155,10 @@ net z-enable     => hm2_7i96s.0.stepgen.00.enable
 
 # ---setup home / limit switch signals---
 
-net z-home-sw     =>  joint.1.home-sw-in
-net all-limit     =>  joint.1.neg-lim-sw-in
-net all-limit     =>  joint.1.pos-lim-sw-in
+#net z-home-sw     =>  joint.1.home-sw-in
+net all-home     =>  joint.1.home-sw-in
+#net all-limit     =>  joint.1.neg-lim-sw-in
+#net all-limit     =>  joint.1.pos-lim-sw-in
 
 #*******************
 #  SPINDLE
