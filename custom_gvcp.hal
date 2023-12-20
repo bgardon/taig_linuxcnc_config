@@ -1,2 +1,8 @@
 # Include your custom_gvcp HAL commands here
 # This file will not be overwritten when you run PNCconf again
+
+loadrt rev_to_deg names=rev-to-deg.spindle
+addf rev-to-deg.spindle servo-thread
+net spindle-revs => rev-to-deg.spindle.in
+net spindle_deg <= rev-to-deg.spindle.out
+net spindle_deg => gladevcp.spindle-position-deg
