@@ -16,6 +16,7 @@ loadrt lowpass names=lowpass.spindle
 loadrt scale names=scale.spindle,scale.spindle-voltage,scale.spindle-pulley
 loadrt not names=not.x-enable,not.z-enable
 loadrt near
+#loadrt and names=and.estop
 
 addf hm2_7i96s.0.read          servo-thread
 addf motion-command-handler   servo-thread
@@ -299,7 +300,6 @@ net machine-is-enabled        <=  motion.motion-enabled
 #  ---digital in / out signals---
 
 #  ---estop signals---
-
 net estop-out     <=  iocontrol.0.user-enable-out
 net estop-out     =>  iocontrol.0.emc-enable-in
 
