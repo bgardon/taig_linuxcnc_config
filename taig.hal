@@ -13,7 +13,7 @@ setp    hm2_7i96s.0.watchdog.timeout_ns 5000000
 loadrt pid names=pid.x,pid.z,pid.s
 loadrt abs names=abs.spindle
 loadrt lowpass names=lowpass.spindle
-loadrt scale names=scale.spindle
+loadrt scale names=scale.spindle,scale.spindle-voltage,scale.spindle-pulley
 loadrt not names=not.x-enable,not.z-enable
 loadrt near
 
@@ -24,6 +24,8 @@ addf pid.x.do-pid-calcs       servo-thread
 addf pid.z.do-pid-calcs       servo-thread
 addf pid.s.do-pid-calcs       servo-thread
 addf scale.spindle            servo-thread
+addf scale.spindle-voltage    servo-thread
+addf scale.spindle-pulley     servo-thread
 addf not.z-enable	      servo-thread
 addf not.x-enable	      servo-thread
 addf abs.spindle              servo-thread
@@ -229,6 +231,31 @@ net spindle-vel-fb-rps        =>     scale.spindle.in
 net spindle-fb-rpm               scale.spindle.out       =>   abs.spindle.in
 net spindle-fb-rpm-abs           abs.spindle.out         =>   lowpass.spindle.in
 net spindle-fb-rpm-abs-filtered  lowpass.spindle.out  
+
+# ---Send spindle control signals to motor controller---
+
+# Spindle is connected to motor with a 3:1 belt reduction
+setp     scale.spindle-pulley.gain 3
+net spindle-vel-cmd-rpm => scale.spindle-pulley.in
+net spindle-motor-cmd-rpm <= scale.spindle-pulley.out
+
+# For whatever reason, the motor controller responds well to a
+# subset of the PWM range. This was determined experimentally.
+# 0.605 too high
+# 0.6 too low
+setp     scale.spindle-voltage.offset 0.603
+
+# (0.811 - 0.62) / Spindle max RPM (4500) =
+# 0.0000417 too high
+# 0.000041 too low
+setp     scale.spindle-voltage.gain 0.0000414
+
+# Connect Signals
+net spindle-motor-cmd-rpm => scale.spindle-voltage.in
+net spindle-voltage-multiplier <= scale.spindle-voltage.out
+net spindle-voltage-multiplier => hm2_7i96s.0.pwmgen.00.value
+net spindle-enable => hm2_7i96s.0.pwmgen.00.enable
+
 
 #******************************
 # connect miscellaneous signals
