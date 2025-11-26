@@ -1,0 +1,15 @@
+component rev_to_deg;
+pin in float in;
+pin out float out;
+function _;
+license "GPL"; // indicates GPL v2 or later
+;;
+
+float revs_to_degs(float revs) {
+	int i = revs;
+	float partial = revs - i;
+	return partial * 360.0;
+}
+
+FUNCTION(_) { out = revs_to_degs(in); }
+
