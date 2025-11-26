@@ -143,6 +143,53 @@ Zero Z
             <property name="position">3</property>
           </packing>
         </child>
+        <child>
+          <object class="HAL_RadioButton" id="spindle-pulley-selector-1">
+            <property name="label" translatable="yes">2.8:1 Pulley (100-1500 RPM)</property>
+            <property name="visible">True</property>
+            <property name="can-focus">True</property>
+            <property name="receives-default">False</property>
+            <property name="active">True</property>
+            <property name="draw-indicator">True</property>
+          </object>
+          <packing>
+            <property name="expand">True</property>
+            <property name="fill">True</property>
+            <property name="position">4</property>
+          </packing>
+        </child>
+        <child>
+          <object class="HAL_RadioButton" id="spindle-pulley-selector-2">
+            <property name="label" translatable="yes">1.8:1 Pulley (150-2250 RPM)</property>
+            <property name="visible">True</property>
+            <property name="can-focus">True</property>
+            <property name="receives-default">False</property>
+            <property name="active">True</property>
+            <property name="draw-indicator">True</property>
+            <property name="group">spindle-pulley-selector-1</property>
+          </object>
+          <packing>
+            <property name="expand">True</property>
+            <property name="fill">True</property>
+            <property name="position">5</property>
+          </packing>
+        </child>
+        <child>
+          <object class="HAL_RadioButton" id="spindle-pulley-selector-3">
+            <property name="label" translatable="yes">1:1.2 Pulley (300-4500 RPM)</property>
+            <property name="visible">True</property>
+            <property name="can-focus">True</property>
+            <property name="receives-default">False</property>
+            <property name="active">True</property>
+            <property name="draw-indicator">True</property>
+            <property name="group">spindle-pulley-selector-1</property>
+          </object>
+          <packing>
+            <property name="expand">True</property>
+            <property name="fill">True</property>
+            <property name="position">6</property>
+          </packing>
+        </child>
       </object>
     </child>
   </object>
