@@ -69,5 +69,6 @@ run_from_line = no_run
 unlock_way = no
 show_preview_on_offset = False
 use_keyboard_shortcuts = True
-tool_in_spindle = 2
+tool_in_spindle = 1
+radius offset_axis_x = 0
 
