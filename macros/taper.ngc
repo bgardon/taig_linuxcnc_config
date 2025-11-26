@@ -1,0 +1,60 @@
+; Test file ”cut”
+; will execute a cut
+;#1 = <X-start>
+;#2 = <Z-start>
+;#3 = <X-stop>
+;#4 = <Z-stop>
+;#5 = <X-retract>
+O<taper> sub
+
+
+O100 sub
+	; Plane select XZ plane
+	G18
+	; Set distance units to mm
+	G21
+	; Select coordinate system 1
+	G54
+	; Enable exact path mode (as opposed to path blending)
+	G61
+	; Turn off cutter compensation
+	G40
+	; Turn off tool length compensation
+	G49
+	; Cancel canned cycle
+	G80
+	; Set absolute distance mode
+	G90
+O100 endsub
+
+
+;#1 = <X-start>
+;#2 = <Z-start>
+;#3 = <X-stop>
+;#4 = <Z-stop>
+;#5 = <X-retract>
+O200 sub
+	; Retract to a safe distance from the work
+	G0 X #5
+
+	; Drive to cut position
+	G0 Z #2
+	G0 X #1
+
+	; Execute the cut
+	G1 X #3 Z #4
+
+	; Retract to a safe distance from the work
+	G0 X #5
+O200 endsub
+
+
+O100 call
+
+O200 call [#1] [#2] [#3] [#4] [#5]
+G0 Z 5
+G0 Z 0
+O200 call [#1] [#2] [#3] [#4] [#5]
+O<taper> endsub
+
+M2

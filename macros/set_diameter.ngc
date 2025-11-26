@@ -1,0 +1,12 @@
+; Test file ”set_diameter”
+; Sets the current diameter to the given value
+O<set_diameter> sub
+
+;#1 = <diameter>
+
+G7
+G10 L20 P0 X#1
+G8
+
+O<set_diameter> endsub
+M2

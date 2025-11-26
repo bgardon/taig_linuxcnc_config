@@ -1,0 +1,93 @@
+; Test file ”cut_knurl”
+; Performs cut knurling over the specified length
+O<cut_knurl> sub
+
+#<z_len> = #1
+#<starts> = #2
+#<pitch> = #3
+
+#<phase_offset> = 0
+#<phase_offset_inc> = [360 / #<starts>]
+
+#<x_retract> = 2
+
+#<x_start> = [#<_x>]
+#<z_start> = [#<_z>]
+
+#<z_start_offset> = 0
+
+(Plane select XZ plane)
+G18
+(Set distance units to mm)
+G21
+(Select coordinate system 1)
+G54
+(Enable exact path mode, as opposed to path blending)
+G61
+(Turn off cutter compensation)
+G40
+(Turn off tool length compensation)
+G49
+(Cancel canned cycle)
+G80
+(Set absolute distance mode)
+G90
+
+(Clear phase offset)
+G10 L2 P1 R0
+
+(Execute right handed cuts.)
+#<starts_remaining> = #<starts>
+O<right_hand_cuts> WHILE [#<starts_remaining> GT 0]
+	#<starts_remaining> = [#<starts_remaining> - 1]
+
+	(Move to start point)
+	G0 Z[#<z_start> + #<z_start_offset>]
+	;G1 X#<x_start>
+
+	(Set phase offset)
+	;G10 L2 P1 R#<phase_offset>
+	;#<phase_offset> = [#<phase_offset> + #<phase_offset_inc>]
+
+	(Run the cut)
+	G33 Z[#<z_start> - #<z_len>] K#<pitch>
+	G33 Z[#<z_start>] K#<pitch>
+
+	(Clear phase offset before attempting to move in X)
+	;G10 L2 P1 R0
+
+	(Retract)
+	;G0 X[#<x_start> + #<x_retract>]
+
+	#<z_start_offset> = [#<z_start_offset> + [#<pitch> / #<starts>]]
+O<right_hand_cuts> ENDWHILE
+
+(Execute left handed cuts.)
+;#<starts_remaining> = #<starts>
+;O<left_hand_cuts> WHILE [#<starts_remaining> GT 0]
+;	#<starts_remaining> = [#<starts_remaining> - 1]
+
+	(Move to start point)
+;	G0 Z[#<z_start> - #<z_len>]
+;	G1 X#<x_start>
+
+	(Set phase offset)
+;	G10 L2 P1 R#<phase_offset>
+;	#<phase_offset> = [#<phase_offset> + #<phase_offset_inc>]
+
+	(Run the cut)
+;	G33 Z[#<z_start>] K#<pitch>
+
+	(Clear phase offset before attempting to move in X)
+;	G10 L2 P1 R0
+
+	(Retract)
+;	G0 X[#<x_start> + #<x_retract>]
+;O<left_hand_cuts> ENDWHILE
+
+(Move to start point)
+G0 Z#<z_start>
+G1 X#<x_start>
+
+O<cut_knurl> endsub
+M2

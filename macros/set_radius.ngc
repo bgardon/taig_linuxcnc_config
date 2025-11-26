@@ -1,0 +1,11 @@
+; Test file ”set_radius”
+; Sets the current radius coordinate to the given value
+O<set_radius> sub
+
+;#1 = <radius>
+
+G8
+G10 L20 P0 X#1
+
+O<set_radius> endsub
+M2

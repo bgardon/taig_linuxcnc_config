@@ -1,0 +1,10 @@
+; Test file ”set_z”
+; Sets the current Z coordinate to the given value
+O<set_z> sub
+
+;#1 = <z>
+
+G10 L20 P0 Z#1
+
+O<set_z> endsub
+M2

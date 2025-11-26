@@ -1,0 +1,10 @@
+; Test file ”set_angle”
+; Sets the angular offset to the given value
+O<set_angle> sub
+
+;#1 = <angle-offset>
+
+G10 L2 P0 R#1
+
+O<set_angle> endsub
+M2

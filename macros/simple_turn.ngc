@@ -1,0 +1,14 @@
+; Test file ”simple_turn”
+; Simplified wrapper for "turning macro"
+O<simple_turn> sub
+
+#<diameter> = #1
+#<z-stop> = #2
+#<surface-speed> = #3
+#<depth-of-cut> = #4
+#<feed-per-rev> = #5
+
+O<turning> call [#<diameter>] [#<surface-speed>] [#<depth-of-cut>] [#<feed-per-rev>] [#<z-stop>] [0] [0] [0] [3000]
+
+O<simple_turn> endsub
+M2
