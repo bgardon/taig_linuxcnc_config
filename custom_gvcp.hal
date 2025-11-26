@@ -6,3 +6,24 @@ addf rev-to-deg.spindle servo-thread
 net spindle-revs => rev-to-deg.spindle.in
 net spindle_deg <= rev-to-deg.spindle.out
 net spindle_deg => gladevcp.spindle-position-deg
+
+loadrt mux8 count=1
+addf mux8.0 servo-thread
+net pulley-1 <= gladevcp.spindle-pulley-selector-1
+net pulley-2 <= gladevcp.spindle-pulley-selector-2
+net pulley-3 <= gladevcp.spindle-pulley-selector-3
+net pulley-1 => mux8.0.sel0
+net pulley-2 => mux8.0.sel1
+net pulley-3 => mux8.0.sel2
+
+# These are the gear ratios measuring the outer dimension of each pulley
+# and subtracting 2.29mm to aproximate the neutral axis of the belt
+# Motor | spindle | ratio
+# 60.61 | 73.88   | 1.219
+# 48.48 | 86.56   | 1.785
+# 35.78 | 98.59   | 2.755
+setp mux8.0.in1 2.755
+setp mux8.0.in2 1.785
+setp mux8.0.in4 1.219
+
+net spindle-pulley-ratio <= mux8.0.out

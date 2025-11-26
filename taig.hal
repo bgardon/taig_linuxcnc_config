@@ -236,7 +236,8 @@ net spindle-fb-rpm-abs-filtered  lowpass.spindle.out
 # ---Send spindle control signals to motor controller---
 
 # Spindle is connected to motor with a 3:1 belt reduction
-setp     scale.spindle-pulley.gain 3
+#setp     scale.spindle-pulley.gain 3
+net spindle-pulley-ratio => scale.spindle-pulley.gain # See custom_gvcp.hal
 net spindle-vel-cmd-rpm => scale.spindle-pulley.in
 net spindle-motor-cmd-rpm <= scale.spindle-pulley.out
 
@@ -244,12 +245,12 @@ net spindle-motor-cmd-rpm <= scale.spindle-pulley.out
 # subset of the PWM range. This was determined experimentally.
 # 0.605 too high
 # 0.6 too low
-setp     scale.spindle-voltage.offset 0.603
+setp     scale.spindle-voltage.offset 0.6025
 
 # (0.811 - 0.62) / Spindle max RPM (4500) =
-# 0.0000417 too high
+# 0.0000414 too high
 # 0.000041 too low
-setp     scale.spindle-voltage.gain 0.0000414
+setp     scale.spindle-voltage.gain 0.0000453
 
 # Connect Signals
 net spindle-motor-cmd-rpm => scale.spindle-voltage.in
