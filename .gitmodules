@@ -1,0 +1,3 @@
+[submodule "andypugh_LatheMacros/LatheMacros"]
+	path = andypugh_LatheMacros/LatheMacros
+	url = https://github.com/andypugh/LatheMacros.git
